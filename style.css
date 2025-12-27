@@ -1,0 +1,55 @@
+/* Clean, simple and attractive styles for student project */
+
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#4f46e5;
+  --muted:#6b7280;
+  --success:#10b981;
+  --danger:#ef4444;
+}
+
+/* logo + title layout */
+.title-row { display:flex; align-items:center; gap:10px; }
+.logo { width:44px; height:44px; display:inline-block; border-radius:8px; }
+@media (max-width:720px) {
+  .logo { width:36px; height:36px; }
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0; background:var(--bg); color:#111827;
+}
+#app{max-width:980px;margin:28px auto;padding:12px}
+.card{
+  background:var(--card); padding:14px; border-radius:10px;
+  box-shadow: 0 8px 20px rgba(17,24,39,0.06); margin-bottom:14px;
+}
+.centered-card{max-width:420px;margin:48px auto;padding:20px;text-align:center}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;
+}
+.title{font-weight:700; font-size:20px;}
+.controls select, .controls button{margin-left:8px}
+.container{display:block}
+.grid{display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:center}
+.grid input{width:100%}
+.row{display:flex; align-items:center; gap:10px; justify-content:center}
+.primary{background:var(--accent); color:white; border:none; padding:8px 12px; border-radius:8px; cursor:pointer}
+.secondary{background:#e6eefb; color:var(--accent); border:none; padding:8px 10px; border-radius:8px; cursor:pointer}
+.small{padding:6px 10px}
+.link{background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline}
+input{padding:10px;border-radius:8px;border:1px solid #e5e7eb}
+.budget-row{display:flex;align-items:center;gap:12px}
+.muted{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+table th, table td{padding:10px;text-align:left;border-bottom:1px solid #f1f5f9}
+button {font-family:inherit}
+.delete-btn{background:transparent;border:none;color:var(--danger);cursor:pointer}
+.edit-btn{background:transparent;border:none;color:var(--accent);cursor:pointer;margin-right:8px}
+@media(max-width:720px){
+  .grid{grid-template-columns:1fr; }
+  .controls{display:none}
+  .title{font-size:18px}
+}

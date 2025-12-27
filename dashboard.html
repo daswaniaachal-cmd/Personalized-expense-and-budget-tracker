@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <!-- inside header/topbar -->
+<div class="title-row">
+  <img src="logo.svg" alt="Expense Tracker logo" class="logo" />
+  <div class="title">Expense Tracker</div>
+</div>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js CDN for charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Simple authentication card -->
+    <div id="auth" class="card centered-card">
+      <h2 id="auth-title">Login</h2>
+      <input id="name" placeholder="Name (register only)" style="display:none;" />
+      <input id="email" placeholder="Email" />
+      <input id="password" placeholder="Password" type="password" />
+      <div class="row">
+        <button id="auth-btn" class="primary">Login</button>
+        <button id="toggle-auth" class="link">New user? Register</button>
+      </div>
+    </div>
+
+    <!-- Main dashboard: hidden until login -->
+    <div id="dashboard" style="display:none;">
+      <header class="topbar">
+        <div class="title">Expense Tracker</div>
+        <div class="controls">
+          <select id="month-select"></select>
+          <select id="year-select"></select>
+          <button id="logout" class="secondary">Logout</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="card">
+          <h3>Budget for <span id="budget-month"></span></h3>
+          <div class="budget-row">
+            <input id="budget-input" placeholder="0.00" />
+            <button id="save-budget" class="primary small">Save</button>
+            <div id="budget-info" class="muted"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Add Expense</h3>
+          <div class="grid">
+            <input id="amt" placeholder="Amount" />
+            <input id="cat" placeholder="Category" value="Other" />
+            <input id="note" placeholder="Note" />
+            <button id="add-expense" class="primary">Add Expense</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Expense Chart</h3>
+          <div style="max-width:700px;margin:6px 0;">
+            <canvas id="expenseChart" width="700" height="300"></canvas>
+          </div>
+          <div class="muted">Chart shows amount spent by category for the selected month.</div>
+        </section>
+
+        <section class="card">
+          <h3>Recent</h3>
+          <table id="list-table">
+            <thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
